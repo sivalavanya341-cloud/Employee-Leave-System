@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>Admin Dashboard</h2>
+
+<table>
+    <tr>
+        <th>ID</th>
+        <th>Employee</th>
+        <th>Email</th>
+        <th>Leave Type</th>
+        <th>Start Date</th>
+        <th>End Date</th>
+        <th>Reason</th>
+        <th>Status</th>
+        <th>Action</th>
+    </tr>
+
+    {% for r in requests %}
+    <tr>
+        <td>{{ r.leave_id }}</td>
+        <td>{{ r.employee_name }}</td>
+        <td>{{ r.email }}</td>
+        <td>{{ r.leave_type }}</td>
+        <td>{{ r.start_date }}</td>
+        <td>{{ r.end_date }}</td>
+        <td>{{ r.reason }}</td>
+        <td>{{ r.status }}</td>
+
+        <td>
+            {% if r.status == 'Pending' %}
+
+            <a href="/update/{{ r.leave_id }}/Approved">
+                <button>Approve</button>
+            </a>
+
+            <a href="/update/{{ r.leave_id }}/Rejected">
+                <button>Reject</button>
+            </a>
+
+            {% else %}
+                {{ r.status }}
+            {% endif %}
+        </td>
+    </tr>
+
+    {% else %}
+    <tr>
+        <td colspan="9">No pending leave requests</td>
+    </tr>
+    {% endfor %}
+
+</table>
+
+<br>
+<a href="/">Back to Home</a>
+
+</div>
+
+</body>
+</html>
